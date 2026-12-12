@@ -4,7 +4,7 @@
 
 Neel is a free, open-source chat app for Android and iPhone that works with no internet, SIM, account or phone number. Phones running it connect over Bluetooth and relay each other's messages, so a message can hop from phone to phone across a crowd. It is built first for internet shutdowns, protests and big crowds.
 
-> **Status: pre-alpha.** Every feature below is built: the Bluetooth mesh and its Android and iOS adapters, identity and verification, the sealed store and Panic Wipe, Nearby, Direct Messages and Groups, and every screen. It passes its automated tests on Android and the iOS simulator, but it has had little testing on real phones and none in a real crowd. There is no release yet. Nothing here is ready to rely on for your safety.
+> **Status: pre-alpha.** Every feature below is built: the Bluetooth mesh and its Android and iOS adapters, identity and verification, the sealed store and Panic Wipe, Nearby, Direct Messages and Groups, and every screen. It passes its automated tests on Android and the iOS simulator, but it has had little testing on real phones and none in a real crowd. The first Android build, 0.1.0, is out as a pre-release on [GitHub Releases](https://github.com/sanverite/neel/releases) (see [Install on Android](#install-on-android)); there is no iPhone release yet. Nothing here is ready to rely on for your safety.
 
 ## What it does
 
