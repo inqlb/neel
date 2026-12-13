@@ -4,7 +4,7 @@
 
 Neel is a free, open-source chat app for Android and iPhone that works with no internet, SIM, account or phone number. Phones running it connect over Bluetooth and relay each other's messages, so a message can hop from phone to phone across a crowd. It is built first for internet shutdowns, protests and big crowds.
 
-> **Status: pre-alpha.** Every feature below is built: the Bluetooth mesh and its Android and iOS adapters, identity and verification, the sealed store and Panic Wipe, Nearby, Direct Messages and Groups, and every screen. It passes its automated tests on Android and the iOS simulator, but it has had little testing on real phones and none in a real crowd. The first Android build, 0.1.0, is out as a pre-release on [GitHub Releases](https://github.com/sanverite/neel/releases) (see [Install on Android](#install-on-android)); there is no iPhone release yet. Nothing here is ready to rely on for your safety.
+> **Status: pre-alpha.** Every feature below is built: the Bluetooth mesh and its Android and iOS adapters, identity and verification, the sealed store and Panic Wipe, Nearby, Direct Messages and Groups, and every screen. It passes its automated tests on Android and the iOS simulator, but it has had little testing on real phones and none in a real crowd. The first Android build, 0.1.0, is out as a pre-release on [GitHub Releases](https://github.com/inqlb/neel/releases) (see [Install on Android](#install-on-android)); there is no iPhone release yet. Nothing here is ready to rely on for your safety.
 
 ## What it does
 
@@ -40,7 +40,7 @@ The code is written by AI coding agents (Claude Code) and tested by hand on real
 
 ## Install on Android
 
-There is no store listing yet. Each release on [GitHub Releases](https://github.com/sanverite/neel/releases) has a signed APK (`neel-<version>.apk`) and its SHA-256 checksum.
+There is no store listing yet. Each release on [GitHub Releases](https://github.com/inqlb/neel/releases) has a signed APK (`neel-<version>.apk`) and its SHA-256 checksum.
 
 1. Download the APK on your phone, open it and allow installs from your browser or file manager when Android asks.
 2. To get updates, check the Releases page, or add the repo to [Obtainium](https://github.com/ImranR98/Obtainium) and turn on **Include prereleases** (every release is a pre-release while Neel is pre-alpha).
@@ -110,7 +110,7 @@ It runs on every push to `main` (including PR merges), and on pull requests from
 ## Project docs
 
 - **Architecture:** [`docs/architecture.md`](docs/architecture.md): requirements, components, data model, failure modes and testing strategy. Its "How to read this" section says where to start.
-- **Specs and tickets:** one spec issue per area, [Mesh #32](https://github.com/sanverite/neel/issues/32), [Identity #33](https://github.com/sanverite/neel/issues/33), [Storage #34](https://github.com/sanverite/neel/issues/34), [Messaging #35](https://github.com/sanverite/neel/issues/35) and [App shell #36](https://github.com/sanverite/neel/issues/36), each broken into build tickets as its sub-issues.
+- **Specs and tickets:** one spec issue per area, [Mesh #32](https://github.com/inqlb/neel/issues/32), [Identity #33](https://github.com/inqlb/neel/issues/33), [Storage #34](https://github.com/inqlb/neel/issues/34), [Messaging #35](https://github.com/inqlb/neel/issues/35) and [App shell #36](https://github.com/inqlb/neel/issues/36), each broken into build tickets as its sub-issues.
 - **Vocabulary:** [`GLOSSARY.md`](GLOSSARY.md).
 - **Decisions:** [`docs/adr/`](docs/adr) lists the hard-to-reverse decisions, each with a one-line summary; smaller, easy-to-reverse choices are in [`docs/stack.md`](docs/stack.md).
 - **Screen design brief:** [`design/BRIEF.md`](design/BRIEF.md).
