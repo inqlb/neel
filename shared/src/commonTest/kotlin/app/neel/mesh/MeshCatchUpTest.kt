@@ -280,7 +280,9 @@ class MeshCatchUpTest {
         assertTrue(phone.syncReplies(have = emptyList()).isNotEmpty())
     }
 
-    private val asha by lazy { Identity.generate() }
+    // Fixed, so packet IDs are the same every run: with a random Identity, about 1 run in 64 a
+    // packet the filter lacks falls in its bucket (a false positive) and is left out of a reply.
+    private val asha by lazy { goldenIdentity() }
 
     /** A broadcast of [type] from asha, signed, received on Link a. */
     private fun PhoneOnLinks.broadcast(type: Int, text: String): Packet {
