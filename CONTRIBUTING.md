@@ -7,7 +7,7 @@ Thanks for helping. Neel is pre-alpha, and most of its code is written by AI cod
 - **Bugs and ideas:** open a GitHub issue.
 - **Security problems:** do **not** open an issue. Follow [`SECURITY.md`](SECURITY.md).
 - **Work ready to pick up:** issues labelled `ready-for-agent` are fully specified and can be picked up by anyone, human or agent. Issues labelled `ready-for-human` need a person, for example for signing keys or testing on real phones.
-- **Start here:** [`docs/architecture.md`](docs/architecture.md) describes the whole design. There is one spec issue per area (Mesh [#32](https://github.com/sanverite/neel/issues/32), Identity [#33](https://github.com/sanverite/neel/issues/33), Storage [#34](https://github.com/sanverite/neel/issues/34), Messaging [#35](https://github.com/sanverite/neel/issues/35), App shell [#36](https://github.com/sanverite/neel/issues/36)); its sub-issues are the build tickets, and each ticket lists what blocks it.
+- **Start here:** [`docs/architecture.md`](docs/architecture.md) describes the whole design. There is one spec issue per area (Mesh [#32](https://github.com/inqlb/neel/issues/32), Identity [#33](https://github.com/inqlb/neel/issues/33), Storage [#34](https://github.com/inqlb/neel/issues/34), Messaging [#35](https://github.com/inqlb/neel/issues/35), App shell [#36](https://github.com/inqlb/neel/issues/36)); its sub-issues are the build tickets, and each ticket lists what blocks it.
 
 ## Before you write code
 
