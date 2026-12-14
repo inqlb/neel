@@ -295,6 +295,10 @@ fun App(
         Appearance.Light -> false
         Appearance.Dark -> true
     }
+    // The tab, and whether the Language screen is open, sit outside too: choosing a language there
+    // rebuilds every screen, and it stays on the Language screen.
+    var tab by rememberSaveable { mutableStateOf(Tab.Nearby) }
+    var languages by rememberSaveable { mutableStateOf(false) }
     Localized(state?.language) { MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, typography = typography(isIos)) {
     // Draws the theme's background and gives every screen its text colour. A tap outside a text
     // field closes the keyboard: iOS has no back button to do it.
@@ -326,7 +330,6 @@ fun App(
         // The Nickname shown in Settings and on first launch. A change is saved at once and sent in the next announce.
         val me = core?.me?.collectAsState()?.value
         var nickname by remember(me) { mutableStateOf(me?.nickname ?: "") }
-        var tab by rememberSaveable { mutableStateOf(Tab.Nearby) }
         var holding by remember { mutableStateOf(false) }
         var verifying by rememberSaveable { mutableStateOf(false) }
         var scanning by rememberSaveable { mutableStateOf(false) }
@@ -337,7 +340,7 @@ fun App(
         var groupInfo by rememberSaveable { mutableStateOf(false) }
         var picking by rememberSaveable { mutableStateOf<Picking?>(null) }
         // Whether [chat] is on screen: its thread, or its Group or invite, with nothing over it.
-        fun showing(chat: Chat) = !verifying && picking == null && !groupInfo && when (chat) {
+        fun showing(chat: Chat) = !verifying && !languages && picking == null && !groupInfo && when (chat) {
             is Chat.Direct -> group == null && thread == chat.with.hex
             is Chat.Group -> group == chat.id
             is Chat.Invite -> group == chat.id
@@ -363,7 +366,7 @@ fun App(
             delay(BANNER_MILLIS)
             banner = null
         }
-        LaunchedEffect(banner, thread, group, verifying, picking, groupInfo) { if (banner?.let(::showing) == true) banner = null }
+        LaunchedEffect(banner, thread, group, verifying, languages, picking, groupInfo) { if (banner?.let(::showing) == true) banner = null }
         // This phone's code, made again every minute so it is always well inside bitchat's ± 5 min.
         val code by produceState<String?>(null, core, me) {
             while (true) {
@@ -382,6 +385,7 @@ fun App(
                     erasing = true
                     tab = Tab.Nearby
                     verifying = false
+                    languages = false
                     thread = null
                     group = null
                     groupInfo = false
@@ -398,6 +402,7 @@ fun App(
         // Opens [chat] over whatever is on screen: from the banner, or from the notification.
         fun open(chat: Chat) {
             verifying = false
+            languages = false
             picking = null
             groupInfo = false
             when (chat) {
@@ -485,6 +490,12 @@ fun App(
                     logo = { PanicLogo(holding, { holding = it }, wipe) },
                 )
             }
+            return@Surface
+        }
+        if (languages && running != null && state != null) {
+            val leave = { languages = false }
+            NavigationBackHandler(rememberNavigationEventState(NavigationEventInfo.None), onBackCompleted = leave)
+            LanguageScreen(state.language, leave) { chosen -> running.post { messaging.setLanguage(chosen) } }
             return@Surface
         }
         if (running != null && me != null && state != null && (picking != null || group != null)) {
@@ -629,7 +640,7 @@ fun App(
                         ) { person, favourite -> running.post { messaging.setFavourite(person.fingerprint, favourite) } }
                         Tab.Settings -> SettingsScreen(
                             nickname, state.appearance, { chosen -> running.post { messaging.setAppearance(chosen) } },
-                            state.language, { chosen -> running.post { messaging.setLanguage(chosen) } }, state.autoDelete, { period -> running.post { messaging.setAutoDelete(period) } },
+                            state.language, { languages = true }, state.autoDelete, { period -> running.post { messaging.setAutoDelete(period) } },
                             // Android only: iOS has no background toggle.
                             backgroundRelay = if (relay != null) state.backgroundRelay else null,
                             onBackgroundRelay = { on -> running.post { messaging.setBackgroundRelay(on) } },

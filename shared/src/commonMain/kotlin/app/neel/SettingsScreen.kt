@@ -96,7 +96,7 @@ fun SettingsScreen(
     appearance: Appearance,
     onAppearance: (Appearance) -> Unit,
     language: String?,
-    onLanguage: (String?) -> Unit,
+    onLanguage: () -> Unit,
     autoDelete: AutoDelete,
     onAutoDelete: (AutoDelete) -> Unit,
     backgroundRelay: Boolean?,
@@ -110,7 +110,6 @@ fun SettingsScreen(
     var confirming by remember { mutableStateOf(false) }
     var editing by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
-    var choosing by remember { mutableStateOf(false) }
     var theming by remember { mutableStateOf(false) }
     var crediting by remember { mutableStateOf(false) }
     var sharing by remember { mutableStateOf(false) }
@@ -122,7 +121,7 @@ fun SettingsScreen(
         SettingRow(Res.drawable.ic_qr, colors.primary, stringResource(Res.string.settings_verify), if (isIos) null else stringResource(Res.string.settings_verify_body), first = false, onClick = onVerify)
         SectionHeader(stringResource(Res.string.settings_section_app))
         SettingRow(Res.drawable.ic_settings, Color(0xFF8E8E93), stringResource(Res.string.settings_appearance), stringResource(appearance.label), last = false) { theming = true }
-        SettingRow(Res.drawable.ic_globe, Color(0xFF0A84FF), stringResource(Res.string.settings_language), languageName(language), first = false, last = false) { choosing = true }
+        SettingRow(Res.drawable.ic_globe, Color(0xFF0A84FF), stringResource(Res.string.settings_language), languageName(language), first = false, last = false, onClick = onLanguage)
         SettingRow(Res.drawable.ic_timer, Color(0xFFFF9F0A), stringResource(Res.string.settings_auto_delete), stringResource(autoDelete.label), first = false, last = backgroundRelay == null) { picking = true }
         if (backgroundRelay != null) {
             ListRow(
@@ -157,9 +156,6 @@ fun SettingsScreen(
     }
     if (theming) {
         PickerSheet(Res.string.settings_appearance, Appearance.entries, appearance, { stringResource(it.label) }, { theming = false }, onAppearance)
-    }
-    if (choosing) {
-        PickerSheet(Res.string.settings_language, listOf(null) + LANGUAGES, language?.takeIf { it in LANGUAGES }, { languageName(it) }, { choosing = false }, onLanguage)
     }
     if (picking) {
         PickerSheet(Res.string.settings_auto_delete, AutoDelete.entries, autoDelete, { stringResource(it.label) }, { picking = false }, onAutoDelete)
@@ -335,7 +331,7 @@ internal val Appearance.label
 
 /** "System", or the language with [code] named in its own script: हिन्दी. */
 @Composable
-internal fun languageName(code: String?): String = if (code == null) stringResource(Res.string.language_system) else ownName(code)
+internal fun languageName(code: String?): String = if (code == null) stringResource(Res.string.language_system) else nameOf(code)
 
 /** "1 h", "24 h" or "7 days". */
 internal val AutoDelete.label
