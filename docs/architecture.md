@@ -45,7 +45,7 @@ The document is dense on purpose: every number and rule here is one the code fol
 | C-1 | Native mobile app, not a PWA | ADR-0001 | [ADR-0001](adr/0001-native-app-not-pwa.md): browsers cannot advertise or accept BLE connections |
 | C-2 | Own code, wire-compatible with bitchat (packet format, Noise_XX_25519_ChaChaPoly_SHA256, service UUIDs) | ADR-0002 | [ADR-0002](adr/0002-own-code-bitchat-wire-compatible.md): a Mesh is only useful with enough Peers, so Neel joins bitchat's from day one |
 | C-3 | Apache-2.0; may copy bitchat iOS (public domain), never bitchat-android (GPL-3.0) | LICENSE, CLAUDE.md | GPL code cannot be relicensed under Apache-2.0 |
-| C-4 | Product scope: Nearby, Direct Messages, Groups, People and Favourites, Verify by QR, Panic Wipe, auto-delete, English and Hindi, iOS and Android | GLOSSARY.md, design/BRIEF.md, design/exports/ | Settled product design; Groups added 2026-12-04, and their screens are now in design/exports/ |
+| C-4 | Product scope: Nearby, Direct Messages, Groups, People and Favourites, Verify by QR, Panic Wipe, auto-delete, English, Hindi and community translations (ADR-0009), iOS and Android | GLOSSARY.md, design/BRIEF.md, design/exports/ | Settled product design; Groups added 2026-12-04, and their screens are now in design/exports/ |
 
 ## Requirements
 
@@ -66,7 +66,7 @@ The document is dense on purpose: every number and rule here is one the code fol
 | FR-9 | Auto-delete stored messages after 1 h, 24 h (default) or 7 days | — |
 | FR-10 | Panic Wipe, from a 2 s hold on the logo or from Settings, leaves the app indistinguishable from a fresh install | — |
 | FR-11 | Notifications never show sender or message text | — |
-| FR-12 | UI in English and Hindi | — |
+| FR-12 | UI in English, Hindi and any language a contributor translates and the maintainer turns on ([ADR-0009](adr/0009-community-translations.md)) | — |
 | FR-13 | Android keeps relaying in the background through a foreground service the user can turn off; iOS relays as far as the OS allows | — |
 | FR-14 | Groups: private, end-to-end encrypted conversations of 3 or more Identities, using bitchat's Private Groups protocol. Anyone in People can be added; the Group warns while any member is unverified. Only the creator adds or removes members; anyone can leave. Messages older than 6 hours are dropped, so members away longer miss them, and Group info says so | Up to 64 members, both joining and creating |
 

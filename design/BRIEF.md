@@ -10,7 +10,7 @@ The app is called "Neel" (it was "hushh" until #107). Use it in the logo spot, a
 ## Who uses it and in what situation
 - Ordinary people (students, protesters, families at festivals), many on cheap Android phones, some on iPhones.
 - Often stressed, outdoors, in bright sunlight, one-handed, in a crowd.
-- Many prefer Hindi. Every layout must fit Hindi text, which runs about 30% longer than English.
+- Many prefer Hindi. Every layout must fit translated text: allow at least 50% longer than English (Hindi runs about 30% longer). Text wraps rather than being cut off.
 
 ## Design principles
 1. **Calm and obvious.** Every screen should be usable in 2 seconds by someone who has never seen it. No jargon: never say "mesh", "node", "encryption keys" or "Noise" in the UI.

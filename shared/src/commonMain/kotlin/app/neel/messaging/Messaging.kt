@@ -509,8 +509,8 @@ class Messaging(
     /** Settings → Appearance; the UI switches at once. */
     fun setAppearance(appearance: Appearance) = changeSettings(settings.copy(appearance = appearance))
 
-    /** Settings → Language; the UI switches at once. */
-    fun setLanguage(language: Language) = changeSettings(settings.copy(language = language))
+    /** Settings → Language: a language code such as "hi", or null for the phone's; the UI switches at once. */
+    fun setLanguage(code: String?) = changeSettings(settings.copy(language = code))
 
     /**
      * How long messages are kept (FR-9). Each message's expiry is its sent or received time plus the
@@ -663,7 +663,8 @@ data class MessagingState(
     /** Whether "Got it" was tapped on the notice that Nearby is public; null until the store is read. */
     val nearbyNoticeSeen: Boolean? = null,
     val autoDelete: AutoDelete = AutoDelete.Day,
-    val language: Language = Language.System,
+    /** The chosen UI language's code, or null for the phone's (FR-12). */
+    val language: String? = null,
     val backgroundRelay: Boolean = true,
     val appearance: Appearance = Appearance.Dark,
     val conversations: Map<Fingerprint, Conversation> = emptyMap(),
@@ -776,7 +777,8 @@ private data class Settings(
     val started: Boolean = false,
     val nearbyNoticeSeen: Boolean = false,
     val autoDelete: AutoDelete = AutoDelete.Day,
-    val language: Language = Language.System,
+    /** A language code, or null for the phone's. Builds before ADR-0009 saved "English" or "Hindi" here. */
+    val language: String? = null,
     val backgroundRelay: Boolean = true,
     val appearance: Appearance = Appearance.Dark,
 )
@@ -786,13 +788,15 @@ private fun MessagingState.withSettings(settings: Settings) = copy(
     started = settings.started,
     nearbyNoticeSeen = settings.nearbyNoticeSeen,
     autoDelete = settings.autoDelete,
-    language = settings.language,
+    language = when (settings.language) {
+        "System" -> null
+        "English" -> "en"
+        "Hindi" -> "hi"
+        else -> settings.language
+    },
     backgroundRelay = settings.backgroundRelay,
     appearance = settings.appearance,
 )
 
 /** Light or dark: dark unless changed (design/BRIEF.md), or the phone's. */
 enum class Appearance { System, Light, Dark }
-
-/** The UI's language (FR-12): the phone's, or English or Hindi whatever the phone uses. */
-enum class Language(val code: String?) { System(null), English("en"), Hindi("hi") }

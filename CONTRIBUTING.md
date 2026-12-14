@@ -2,6 +2,8 @@
 
 Thanks for helping. Neel is pre-alpha, and most of its code is written by AI coding agents (Claude Code) working from GitHub issues. Contributions from people are just as welcome, and the same rules apply to both.
 
+**Translating?** You don't need to write code: see [`TRANSLATING.md`](TRANSLATING.md).
+
 ## Issues
 
 - **Bugs and ideas:** open a GitHub issue.

@@ -5,7 +5,8 @@ import androidx.compose.runtime.ProvidedValue
 
 /**
  * Makes the platform's locale [code] ("en", "hi"), or the phone's own when null, for the strings
- * Compose resources picks. One adapter per platform (#74).
+ * Compose resources picks; a language not in [LANGUAGES] is never used (see [shownLanguage]). One
+ * adapter per platform (#74).
  */
 @Composable
 internal expect fun appLanguage(code: String?): ProvidedValue<*>

@@ -93,6 +93,7 @@ import neel.shared.generated.resources.thread_back
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /*
@@ -558,7 +559,7 @@ internal fun Composer(onSend: (String) -> Unit, hint: String = stringResource(Re
                     }
                     if (left <= BYTES_LEFT_SHOWN) {
                         Text(
-                            stringResource(Res.string.nearby_bytes_left, left),
+                            pluralStringResource(Res.plurals.nearby_bytes_left, left, left),
                             Modifier.padding(start = 8.dp, bottom = if (isIos) 10.dp else 15.dp),
                             style = MaterialTheme.typography.labelSmall,
                             color = WarningText,

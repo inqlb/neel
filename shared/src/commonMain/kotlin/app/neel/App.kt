@@ -27,7 +27,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import app.neel.messaging.Appearance
 import app.neel.messaging.Chat
-import app.neel.messaging.Language
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -132,6 +131,7 @@ import neel.shared.generated.resources.tab_people
 import neel.shared.generated.resources.tab_settings
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** Red is only for Panic Wipe and other danger. */
@@ -295,7 +295,7 @@ fun App(
         Appearance.Light -> false
         Appearance.Dark -> true
     }
-    Localized(state?.language ?: Language.System) { MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, typography = typography(isIos)) {
+    Localized(state?.language) { MaterialTheme(colorScheme = if (dark) DarkColors else LightColors, typography = typography(isIos)) {
     // Draws the theme's background and gives every screen its text colour. A tap outside a text
     // field closes the keyboard: iOS has no back button to do it.
     val focus = LocalFocusManager.current
@@ -671,12 +671,13 @@ private fun Modifier.closeKeyboardOnTap(close: () -> Unit) = pointerInput(Unit) 
 }
 
 /**
- * Shows [content] in [language]'s strings (FR-12, #74): System follows the phone; English and Hindi
- * replace it through the platform's locale, and [key] rebuilds the screens, so a switch needs no restart.
+ * Shows [content] in the strings of [language], a language code, or the phone's when null (FR-12, #74):
+ * a chosen language replaces the phone's through the platform's locale, and [key] rebuilds the
+ * screens, so a switch needs no restart.
  */
 @Composable
-private fun Localized(language: Language, content: @Composable () -> Unit) {
-    CompositionLocalProvider(appLanguage(language.code)) { key(language) { content() } }
+private fun Localized(language: String?, content: @Composable () -> Unit) {
+    CompositionLocalProvider(appLanguage(language)) { key(language) { content() } }
 }
 
 /** What the core answers to [question], asked again whenever [keys] change; null until it has. */
@@ -693,7 +694,7 @@ private fun groupRows(state: MessagingState): List<GroupRow> {
     }
     val groups = state.groups.map { group ->
         val id = group.id.toHex()
-        GroupRow(id, group.name, stringResource(Res.string.group_members, group.members.size), dot = state.groupChats[id]?.unread == true, invite = false)
+        GroupRow(id, group.name, pluralStringResource(Res.plurals.group_members, group.members.size, group.members.size), dot = state.groupChats[id]?.unread == true, invite = false)
     }
     return invites + groups
 }
@@ -759,7 +760,7 @@ private fun TopBar(tab: Tab, peerCount: Int, holding: Boolean, onHoldingChange: 
                     Box(Modifier.size(6.dp).background(MaterialTheme.colorScheme.primary, CircleShape))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        if (peerCount > 0) stringResource(Res.string.nearby_count, peerCount) else stringResource(Res.string.nearby_looking),
+                        if (peerCount > 0) pluralStringResource(Res.plurals.nearby_count, peerCount, peerCount) else stringResource(Res.string.nearby_looking),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                     )

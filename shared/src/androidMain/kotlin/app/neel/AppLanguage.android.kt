@@ -14,11 +14,17 @@ private var phone: Locale? = null
 internal actual fun appLanguage(code: String?): ProvidedValue<*> {
     val configuration = LocalConfiguration.current
     val default = phone ?: Locale.getDefault().also { phone = it }
-    val locale = code?.let { Locale.forLanguageTag(it) } ?: default
+    val shown = shownLanguage(code, listOf(default.toLanguageTag()))
+    val locale = if (shown == default.language) default else Locale.forLanguageTag(shown)
     Locale.setDefault(locale)
     configuration.setLocale(locale)
     val resources = LocalContext.current.resources
     @Suppress("DEPRECATION") // still the way to change an Activity's resources without recreating it
     resources.updateConfiguration(configuration, resources.displayMetrics)
     return LocalConfiguration provides configuration
+}
+
+internal actual fun ownName(code: String): String {
+    val locale = Locale.forLanguageTag(code)
+    return locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
 }

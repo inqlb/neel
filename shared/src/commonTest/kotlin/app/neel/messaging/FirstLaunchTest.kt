@@ -30,10 +30,20 @@ class FirstLaunchTest {
     @Test
     fun theLanguageChoiceSurvivesARestart() = withSodium {
         val mesh = TestMesh(listOf(TestPhone("asha", store = store("asha"))), emptyList())
-        assertEquals(Language.System, mesh.phones[0].state.language)
-        mesh.phones[0].messaging.setLanguage(Language.Hindi)
-        assertEquals(Language.Hindi, mesh.phones[0].state.language)
-        assertEquals(Language.Hindi, mesh.restart(0).state.language)
+        assertEquals(null, mesh.phones[0].state.language)
+        mesh.phones[0].messaging.setLanguage("hi")
+        assertEquals("hi", mesh.phones[0].state.language)
+        assertEquals("hi", mesh.restart(0).state.language)
+    }
+
+    @Test
+    fun aLanguageSavedByAnEarlierBuildStillLoads() = withSodium {
+        // Builds before ADR-0009 saved the language by name: System, English or Hindi.
+        for ((saved, code) in listOf("System" to null, "English" to "en", "Hindi" to "hi")) {
+            val store = store("asha-$saved").also { it.put("settings", """{"language":"$saved"}""".encodeToByteArray()) }
+            val mesh = TestMesh(listOf(TestPhone("asha", store = store)), emptyList())
+            assertEquals(code, mesh.phones[0].state.language, saved)
+        }
     }
 
     @Test
