@@ -123,10 +123,11 @@ It runs on every push to `main` (including PR merges), and on pull requests from
 - **Vocabulary:** [`GLOSSARY.md`](GLOSSARY.md).
 - **Decisions:** [`docs/adr/`](docs/adr) lists the hard-to-reverse decisions, each with a one-line summary; smaller, easy-to-reverse choices are in [`docs/stack.md`](docs/stack.md).
 - **Screen design brief:** [`design/BRIEF.md`](design/BRIEF.md).
+- **F-Droid:** [`docs/fdroid/`](docs/fdroid) has the build recipe and how releases reach F-Droid.
 
 ## Contributing and security
 
-- See [`CONTRIBUTING.md`](CONTRIBUTING.md) to contribute.
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) to contribute, and [`TRANSLATING.md`](TRANSLATING.md) to translate Neel into your language (no code needed).
 - **Found a security problem?** Report it privately as described in [`SECURITY.md`](SECURITY.md). Please don't open a public issue.
 
 ## Thanks
