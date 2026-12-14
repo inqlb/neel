@@ -1,0 +1,1 @@
+First release: Nearby, Direct Messages, Groups, Verify in person, Panic Wipe and auto-delete, over a Bluetooth mesh that works with bitchat. Pre-alpha.

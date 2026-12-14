@@ -1,0 +1,20 @@
+Neel is a free, open-source chat app that works with no internet, SIM, account or phone number. Phones running it connect over Bluetooth and relay each other's messages, so a message can hop from phone to phone across a crowd. It is built first for internet shutdowns, protests and big crowds.
+
+<b>Status: pre-alpha.</b> Every feature is built and passes its automated tests, but Neel has had little testing on real phones and none in a real crowd. Nothing here is ready to rely on for your safety.
+
+<b>What it does</b>
+<ul>
+<li><b>Nearby</b>: one open room that everyone in range can read and post to. It is public, not private.</li>
+<li><b>Direct Messages</b>: private 1:1 chats, end-to-end encrypted (Noise XX). Phones that relay them can't read them. A message to someone out of range waits on your phone and is sent when they're back.</li>
+<li><b>Groups</b>: private, end-to-end encrypted chats of 3 to 64 people. You join only if you accept the invite.</li>
+<li><b>No accounts</b>: your phone creates a random identity on first launch. There is no sign-up and no phone number.</li>
+<li><b>Verify in person</b>: scan a friend's QR code to be sure you're talking to them, not an impostor.</li>
+<li><b>Panic Wipe</b>: hold the logo for 2 seconds to erase everything.</li>
+<li><b>Auto-delete</b>: stored messages are deleted after 1 hour, 24 hours (default) or 7 days.</li>
+<li><b>Relays in the background</b>: an ongoing notification shows while it relays, with a Stop button.</li>
+<li><b>Works with bitchat</b>: Neel speaks the same Bluetooth protocol as bitchat, so the two apps can chat and relay for each other. Neel is an independent project and is not affiliated with bitchat.</li>
+</ul>
+
+Data on the phone is sealed with XChaCha20-Poly1305 under a key held in the Android Keystore. English and Hindi; dark or light.
+
+The code is written by AI coding agents (Claude Code) and tested by hand on real phones.

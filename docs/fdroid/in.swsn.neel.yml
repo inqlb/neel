@@ -1,0 +1,30 @@
+Categories:
+  - Messaging
+  - Security
+License: Apache-2.0
+AuthorName: inqlb
+SourceCode: https://github.com/inqlb/neel
+IssueTracker: https://github.com/inqlb/neel/issues
+Changelog: https://github.com/inqlb/neel/releases
+
+AutoName: Neel
+
+RepoType: git
+Repo: https://github.com/inqlb/neel.git
+Binaries: https://github.com/inqlb/neel/releases/download/v%v/neel-%v.apk
+
+Builds:
+  - versionName: 0.1.1
+    versionCode: 101
+    commit: v0.1.1
+    subdir: androidApp
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: 01f780cf9e3c891617c69dd321bdcf2efb75f64669d791a2bc6f16c9185971e7
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
+UpdateCheckData: androidApp/build.gradle.kts|val appVersionCode = (\d+)|.|val appVersion = "(.*)"
+CurrentVersion: 0.1.1
+CurrentVersionCode: 101
