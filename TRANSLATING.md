@@ -11,7 +11,7 @@ Each language has two files, named by its [language code](https://en.wikipedia.o
 - `shared/src/commonMain/composeResources/values-xx/strings.xml`: every screen.
 - `androidApp/src/main/res/values-xx/strings.xml`: Android's notifications.
 
-The English files are in the `values` folders next to them, and Hindi (`values-hi`) is a finished example.
+The English files are [`shared/…/values/strings.xml`](shared/src/commonMain/composeResources/values/strings.xml) and [`androidApp/…/values/strings.xml`](androidApp/src/main/res/values/strings.xml). Hindi ([`values-hi`](shared/src/commonMain/composeResources/values-hi/strings.xml)) is a finished example.
 
 ## How to translate
 
@@ -23,7 +23,7 @@ The English files are in the `values` folders next to them, and Hindi (`values-h
 6. Delete any string you haven't translated rather than leaving it in English. It will still show in English.
 7. Translations are often longer than English. That's fine: text wraps onto more lines.
 
-Open a pull request with your files. `TranslationsTest` checks that every name exists in English and every placeholder is kept.
+Open a pull request with your files. [`TranslationsTest`](shared/src/androidHostTest/kotlin/app/neel/TranslationsTest.kt) checks that every name exists in English and every placeholder is kept.
 
 ## Strings to get exactly right
 
@@ -35,9 +35,13 @@ People rely on these to stay safe. A mistake can make someone erase their phone 
 
 ## When a language is turned on
 
-A merged translation stays hidden until the maintainer turns it on, by adding its code to `LANGUAGES` in `shared/src/commonMain/kotlin/app/neel/Languages.kt`. That happens when:
+A merged translation stays hidden until the maintainer turns it on, by adding its code to `LANGUAGES` in [`Languages.kt`](shared/src/commonMain/kotlin/app/neel/Languages.kt). That happens when:
 
 - a second native speaker has reviewed the strings above, and
 - most of the other strings are translated.
 
 The Language picker in Settings then lists it under its own name, and phones set to that language show it.
+
+## Licence
+
+Translations are part of Neel, so they're under its [Apache-2.0 licence](LICENSE), like code contributions (see [`CONTRIBUTING.md`](CONTRIBUTING.md)). By contributing a translation, you agree to that.
