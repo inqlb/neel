@@ -66,6 +66,7 @@ import neel.shared.generated.resources.group_join
 import neel.shared.generated.resources.group_leave
 import neel.shared.generated.resources.group_made
 import neel.shared.generated.resources.group_members
+import neel.shared.generated.resources.nearby_count
 import neel.shared.generated.resources.group_name_label
 import neel.shared.generated.resources.group_new
 import neel.shared.generated.resources.group_not_all_verified
@@ -84,6 +85,7 @@ import neel.shared.generated.resources.panic_confirm_cancel
 import neel.shared.generated.resources.people_status_away
 import neel.shared.generated.resources.people_status_nearby
 import neel.shared.generated.resources.thread_composer_hint
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The people in a Group as the screens show them; [me] is this phone. */
@@ -99,7 +101,7 @@ fun GroupThreadScreen(view: GroupView, messages: List<GroupMessage>, autoDelete:
     LaunchedEffect(messages.size) { if (messages.isNotEmpty()) list.scrollToItem(messages.size + 1) }
     val others = view.members.filter { it.fingerprint != view.me }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        ChatBar(view.group.name, stringResource(Res.string.group_people_nearby, view.members.size, others.count { it.reachable }), onBack) {
+        ChatBar(view.group.name, stringResource(Res.string.group_people_nearby, pluralStringResource(Res.plurals.group_members, view.members.size, view.members.size), others.count { it.reachable }.let { pluralStringResource(Res.plurals.nearby_count, it, it) }), onBack) {
             IconButton(onClick = onInfo) {
                 NeelIcon(Res.drawable.ic_info, if (isIos) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, contentDescription = stringResource(Res.string.group_info))
             }
@@ -137,7 +139,7 @@ fun GroupInviteScreen(name: String, members: Int, from: String, autoDelete: Auto
             Spacer(Modifier.height(16.dp))
             Text(stringResource(Res.string.group_invite_title, from, name), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(Res.string.group_members, members), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(pluralStringResource(Res.plurals.group_members, members, members), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.height(12.dp))
             Text(stringResource(Res.string.group_invite_body, from), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
             LockNote(autoDelete)
@@ -162,10 +164,10 @@ fun GroupInfoScreen(view: GroupView, onBack: () -> Unit, onAdd: () -> Unit, onRe
                     }
                     Spacer(Modifier.height(10.dp))
                     Text(view.group.name, style = MaterialTheme.typography.headlineSmall)
-                    Text(stringResource(Res.string.group_members, view.members.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(pluralStringResource(Res.plurals.group_members, view.members.size, view.members.size), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            item { SectionHeader(stringResource(Res.string.group_members, view.members.size)) }
+            item { SectionHeader(pluralStringResource(Res.plurals.group_members, view.members.size, view.members.size)) }
             val canAdd = view.isCreator && view.members.size < GroupWire.MAX_MEMBERS
             itemsIndexed(view.members, key = { _, it -> it.fingerprint.hex }) { i, member ->
                 val me = member.fingerprint == view.me

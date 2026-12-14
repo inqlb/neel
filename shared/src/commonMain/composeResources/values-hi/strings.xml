@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Neel</string>
     <string name="first_welcome">आस-पास के लोगों से चैट करें — इंटरनेट की ज़रूरत नहीं।</string>
     <string name="first_nickname">आपका निकनेम</string>
     <string name="first_allow_title">Neel चलाने के लिए अनुमति दें</string>
@@ -28,11 +27,17 @@
     <string name="nearby_quiet_body">आप जुड़े हुए हैं। आस-पास के लोगों की पोस्ट यहाँ दिखेंगी।</string>
     <string name="people_empty_title">अभी आस-पास कोई नहीं</string>
     <string name="people_empty_body">जिनका फ़ोन रेंज में होता है, वे यहाँ दिखते हैं। किसी को स्टार करें ताकि उनके जाने के बाद भी वे यहाँ रहें।</string>
-    <string name="nearby_count">%1$d आस-पास</string>
+    <plurals name="nearby_count">
+        <item quantity="one">%1$d आस-पास</item>
+        <item quantity="other">%1$d आस-पास</item>
+    </plurals>
     <string name="nearby_looking">खोज रहे हैं…</string>
     <string name="nearby_composer_hint">आस-पास सबको मैसेज करें…</string>
     <string name="nearby_send">भेजें</string>
-    <string name="nearby_bytes_left">%1$d बाकी</string>
+    <plurals name="nearby_bytes_left">
+        <item quantity="one">%1$d बाकी</item>
+        <item quantity="other">%1$d बाकी</item>
+    </plurals>
     <string name="nearby_notice">आस-पास सार्वजनिक है। आस-पास का कोई भी इसे पढ़ सकता है, और आपके पोस्ट आपसे जोड़े जा सकते हैं।</string>
     <string name="nearby_notice_got_it">समझ गया</string>
     <string name="notification_direct">💬 नया प्राइवेट मैसेज</string>
@@ -76,10 +81,13 @@
     <string name="status_read">पढ़ लिया</string>
     <string name="status_not_sent">नहीं भेजा गया</string>
     <string name="groups_section">ग्रुप · %1$d</string>
-    <string name="group_members">%1$d लोग</string>
+    <plurals name="group_members">
+        <item quantity="one">%1$d व्यक्ति</item>
+        <item quantity="other">%1$d लोग</item>
+    </plurals>
     <string name="group_invited">%1$s ने आपको बुलाया है · जुड़ने के लिए टैप करें</string>
     <string name="group_new">नया ग्रुप</string>
-    <string name="group_people_nearby">%1$d लोग · %2$d आस-पास</string>
+    <string name="group_people_nearby">%1$s · %2$s</string>
     <string name="group_not_all_verified">यहाँ सब सत्यापित नहीं हैं।</string>
     <string name="group_see_who">देखें कौन</string>
     <string name="group_invite_title">%1$s ने आपको %2$s में जोड़ा</string>
@@ -108,8 +116,6 @@
     <string name="settings_save">सेव करें</string>
     <string name="settings_language">भाषा</string>
     <string name="language_system">सिस्टम</string>
-    <string name="language_english">English</string>
-    <string name="language_hindi">हिन्दी</string>
     <string name="settings_auto_delete">मैसेज अपने-आप मिटें</string>
     <string name="auto_delete_hour">1 घंटा</string>
     <string name="auto_delete_day">24 घंटे</string>

@@ -14,5 +14,6 @@ To change one of these, open an issue first.
 | [0006](0006-keys-and-data-sealed-under-one-keystore-key.md) | Everything sealed under one keystore-held key | Panic Wipe deletes that one key first, so everything becomes unreadable at once. |
 | [0007](0007-sealed-file-store-not-sqlite.md) | A small sealed-file store instead of SQLite | A few encrypted files, loaded whole; nothing readable is left behind, not even file names. |
 | [0008](0008-groups-follow-bitchat-admin-state.md) | Groups follow bitchat's admin-signed state | Groups work with bitchat's co-admins, keep only the current key, and ask before you join. |
+| [0009](0009-community-translations.md) | Community translations, turned on by the maintainer | Anyone translates without touching code; one list of codes decides which languages ship. |
 
 The requirement IDs each ADR cites (FR-n, NFR-n) are listed in [../architecture.md](../architecture.md#requirements).
