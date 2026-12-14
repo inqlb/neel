@@ -1,6 +1,15 @@
-# Neel
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo.png">
+    <img src="docs/assets/logo-light.png" alt="" width="128" height="128">
+  </picture>
+</p>
 
-**Chat with people around you — no internet needed.**
+<h1 align="center">Neel</h1>
+
+<p align="center">
+  <b>Chat with people around you — no internet needed.</b>
+</p>
 
 Neel is a free, open-source chat app for Android and iPhone that works with no internet, SIM, account or phone number. Phones running it connect over Bluetooth and relay each other's messages, so a message can hop from phone to phone across a crowd. It is built first for internet shutdowns, protests and big crowds.
 
