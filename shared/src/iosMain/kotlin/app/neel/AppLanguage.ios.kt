@@ -21,13 +21,18 @@ private val Chosen = staticCompositionLocalOf<String?> { null }
 internal actual fun appLanguage(code: String?): ProvidedValue<*> {
     val defaults = NSUserDefaults.standardUserDefaults
     defaults.removeObjectForKey(APPLE_LANGUAGES)
-    val phone = NSLocale.preferredLanguages.map { it as String }
+    phone = NSLocale.preferredLanguages.map { it as String }
     val shown = shownLanguage(code, phone)
     if (code != null || phone.firstOrNull()?.substringBefore('-') != shown) defaults.setObject(listOf(shown), APPLE_LANGUAGES)
     return Chosen provides shown
 }
 
-internal actual fun ownName(code: String): String {
-    val name = NSLocale(localeIdentifier = code).localizedStringForLanguageCode(code) ?: code
+internal actual fun nameOf(code: String, inLanguage: String): String {
+    val name = NSLocale(localeIdentifier = inLanguage).localizedStringForLanguageCode(code) ?: code
     return name.replaceFirstChar { it.uppercase() }
 }
+
+internal actual fun phoneLanguages(): List<String> = phone
+
+/** The phone's languages as last read, before AppleLanguages was set again. */
+private var phone: List<String> = NSLocale.preferredLanguages.map { it as String }

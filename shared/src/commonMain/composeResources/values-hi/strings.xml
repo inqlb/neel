@@ -116,6 +116,7 @@
     <string name="settings_save">सेव करें</string>
     <string name="settings_language">भाषा</string>
     <string name="language_system">सिस्टम</string>
+    <string name="language_system_body">फ़ोन के अनुसार: %1$s</string>
     <string name="settings_auto_delete">मैसेज अपने-आप मिटें</string>
     <string name="auto_delete_hour">1 घंटा</string>
     <string name="auto_delete_day">24 घंटे</string>

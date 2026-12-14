@@ -24,7 +24,9 @@ internal actual fun appLanguage(code: String?): ProvidedValue<*> {
     return LocalConfiguration provides configuration
 }
 
-internal actual fun ownName(code: String): String {
-    val locale = Locale.forLanguageTag(code)
-    return locale.getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
+internal actual fun nameOf(code: String, inLanguage: String): String {
+    val locale = Locale.forLanguageTag(inLanguage)
+    return Locale.forLanguageTag(code).getDisplayLanguage(locale).replaceFirstChar { it.titlecase(locale) }
 }
+
+internal actual fun phoneLanguages(): List<String> = listOf((phone ?: Locale.getDefault()).toLanguageTag())

@@ -20,4 +20,11 @@ class LanguagesTest {
 
     @Test
     fun aChosenLanguageNoLongerShippedFallsToThePhones() = assertEquals("hi", shownLanguage("ta", listOf("hi_IN")))
+
+    @Test
+    fun aLanguageIsNamedInTheLanguageAsked() {
+        assertEquals("Hindi", nameOf("hi", "en"))
+        assertEquals("हिन्दी", nameOf("hi", "hi"))
+        assertEquals("English", nameOf("en", "en"))
+    }
 }
