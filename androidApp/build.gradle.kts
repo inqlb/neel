@@ -6,8 +6,8 @@ plugins {
 // Release tags must be "v" + appVersion, and appVersionCode must follow it, so every release counts
 // as newer to Android, Obtainium and the stores: 0.1.0 → 100, 1.2.3 → 10203 (release.yml checks
 // both). Both are written out because F-Droid reads them from this file to find new releases.
-val appVersion = "0.1.1"
-val appVersionCode = 101
+val appVersion = "0.1.2"
+val appVersionCode = 102
 
 android {
     namespace = "app.neel"
@@ -19,6 +19,9 @@ android {
         targetSdk = 36
         versionCode = appVersionCode
         versionName = appVersion
+        // Only the CPUs Android 8+ phones have. JNA (via libsodium) also ships armeabi and mips, which
+        // F-Droid flags as an APK whose ABIs carry different libraries.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64") }
     }
 
     // The release key comes from the environment (CI secrets), never from the repo. The same key
