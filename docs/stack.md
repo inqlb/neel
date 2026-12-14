@@ -79,6 +79,7 @@ How builds reach phones.
 |---|---|---|---|---|
 | One release key, held only in GitHub secrets and the maintainer's offline backup, signs every Android build: GitHub Releases, Google Play ("use my own key" in Play App Signing) and F-Droid if its build is reproducible (otherwise F-Droid signs with its own key) | A Google-generated Play key plus a separate sideload key | Installs from any source update each other, and a copy passed phone to phone can be checked against one published fingerprint | C-4, NFR-1 | 2026-12-12 |
 | A `v*` tag builds, tests and signs the APK in CI and attaches it to a GitHub pre-release with its SHA-256 checksum; the tag must match `versionName` | Building releases by hand | Repeatable, and the checksum and certificate come from the same run | NFR-1 | 2026-12-12 |
+| F-Droid builds each tag from source and ships our signed APK when its build matches it byte for byte (reproducible build); recipe and listing in `docs/fdroid/` and `fastlane/metadata/` | F-Droid signing with its own key | One signature everywhere, so F-Droid, GitHub and Play installs update each other | C-4, NFR-1 | 2026-12-14 |
 
 ## Testing
 

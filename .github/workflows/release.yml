@@ -17,7 +17,10 @@ jobs:
       - name: The tag matches the app's version
         run: |
           version=$(sed -n 's/^val appVersion = "\(.*\)"/\1/p' androidApp/build.gradle.kts)
+          code=$(sed -n 's/^val appVersionCode = \([0-9]*\)$/\1/p' androidApp/build.gradle.kts)
           test "$GITHUB_REF_NAME" = "v$version" || { echo "Tag $GITHUB_REF_NAME doesn't match versionName $version"; exit 1; }
+          expected=$(echo "$version" | awk -F. '{ print $1 * 10000 + $2 * 100 + $3 }')
+          test "$code" = "$expected" || { echo "versionCode $code doesn't match versionName $version: expected $expected"; exit 1; }
           echo "VERSION=$version" >> "$GITHUB_ENV"
       - uses: actions/setup-java@v4
         with:

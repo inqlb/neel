@@ -3,9 +3,11 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// Release tags must be "v" + this (release.yml checks). versionCode follows it, so every release
-// counts as newer to Android, Obtainium and the stores: 0.1.0 → 100, 1.2.3 → 10203.
-val appVersion = "0.1.0"
+// Release tags must be "v" + appVersion, and appVersionCode must follow it, so every release counts
+// as newer to Android, Obtainium and the stores: 0.1.0 → 100, 1.2.3 → 10203 (release.yml checks
+// both). Both are written out because F-Droid reads them from this file to find new releases.
+val appVersion = "0.1.1"
+val appVersionCode = 101
 
 android {
     namespace = "app.neel"
@@ -15,7 +17,7 @@ android {
         applicationId = "in.swsn.neel"
         minSdk = 26
         targetSdk = 36
-        versionCode = appVersion.split(".").map(String::toInt).let { (major, minor, patch) -> major * 10000 + minor * 100 + patch }
+        versionCode = appVersionCode
         versionName = appVersion
     }
 
@@ -34,7 +36,15 @@ android {
     buildTypes {
         release {
             if (keystore != null) signingConfig = signingConfigs.getByName("release")
+            // F-Droid ships our signed APK only if its build from the tag matches ours byte for byte
+            // (#144): leave out the git details, which depend on how the source was checked out.
+            vcsInfo.include = false
         }
+    }
+    // A block in the signature encrypted for Google Play, which F-Droid rejects as a binary blob.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
     }
 }
 

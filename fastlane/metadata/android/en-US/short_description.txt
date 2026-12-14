@@ -1,0 +1,1 @@
+Encrypted chat over Bluetooth with people nearby. No internet, SIM or account.

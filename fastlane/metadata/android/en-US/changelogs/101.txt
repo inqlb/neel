@@ -1,0 +1,1 @@
+Settings → Language opens a list that fits any number of languages. Choosing a language no longer jumps to Nearby. Ready for F-Droid.

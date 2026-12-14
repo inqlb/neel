@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.android.kmp.library)
@@ -13,6 +15,9 @@ kotlin {
         minSdk = 26
         androidResources { enable = true }
         withHostTest {}
+        // Kotlin otherwise targets the JDK running the build: under JDK 21 (F-Droid's) it emits Java 21
+        // type switches, so its APK would differ from CI's (JDK 17) and F-Droid couldn't ship ours (#144).
+        compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
         // The shared tests also run on a phone, e.g. the performance test (#49) on a 2 GB Android phone.
         withDeviceTestBuilder { sourceSetTreeName = "test" }.configure {
             instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
