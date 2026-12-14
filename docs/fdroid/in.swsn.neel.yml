@@ -14,9 +14,9 @@ Repo: https://github.com/inqlb/neel.git
 Binaries: https://github.com/inqlb/neel/releases/download/v%v/neel-%v.apk
 
 Builds:
-  - versionName: 0.1.1
-    versionCode: 101
-    commit: 7f13b6a9cc633a3de3733a4c899fd36d5e603fec
+  - versionName: 0.1.2
+    versionCode: 102
+    commit: 39d6ad22f3621d283b126e03d3b4fe9e7d154c92
     subdir: androidApp
     gradle:
       - yes
@@ -27,5 +27,5 @@ AutoUpdateMode: Version
 UpdateCheckMode: Tags ^v[0-9]+\.[0-9]+\.[0-9]+$
 UpdateCheckData: androidApp/build.gradle.kts|val appVersionCode = (\d+)|.|val appVersion
   = "(.*)"
-CurrentVersion: 0.1.1
-CurrentVersionCode: 101
+CurrentVersion: 0.1.2
+CurrentVersionCode: 102
