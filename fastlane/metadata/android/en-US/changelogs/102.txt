@@ -1,0 +1,1 @@
+Leaves out native libraries for CPUs no Android 8+ phone has, which F-Droid flagged.
