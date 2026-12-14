@@ -17,7 +17,7 @@ class TranslationsTest {
     /** Each string's text, and each plural's items as "name/quantity", in [file]. */
     private fun strings(file: File): Map<String, String> {
         val text = file.readText()
-        val plain = Regex("""<string name="([^"]+)">(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
+        val plain = Regex("""<string name="([^"]+)"[^>]*>(.*?)</string>""", RegexOption.DOT_MATCHES_ALL)
             .findAll(text).associate { it.groupValues[1] to it.groupValues[2] }
         val plurals = Regex("""<plurals name="([^"]+)">(.*?)</plurals>""", RegexOption.DOT_MATCHES_ALL).findAll(text).flatMap { plural ->
             Regex("""<item quantity="([^"]+)">(.*?)</item>""", RegexOption.DOT_MATCHES_ALL).findAll(plural.groupValues[2])

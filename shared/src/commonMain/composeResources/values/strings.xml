@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Neel</string>
+    <string name="app_name" translatable="false">Neel</string>
     <string name="first_welcome">Chat with people around you — no internet needed.</string>
     <string name="first_nickname">Your nickname</string>
     <string name="first_allow_title">Allow so Neel can work</string>

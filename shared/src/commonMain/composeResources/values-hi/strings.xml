@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Neel</string>
     <string name="first_welcome">आस-पास के लोगों से चैट करें — इंटरनेट की ज़रूरत नहीं।</string>
     <string name="first_nickname">आपका निकनेम</string>
     <string name="first_allow_title">Neel चलाने के लिए अनुमति दें</string>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Neel</string>
+    <string name="app_name" translatable="false">Neel</string>
     <string name="notification_channel">Messages</string>
     <string name="relay_channel">Relaying</string>
     <string name="relay_notification">Neel is relaying messages nearby</string>
