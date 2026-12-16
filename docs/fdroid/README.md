@@ -4,6 +4,8 @@
 
 ## Submit it (once)
 
+**Status:** the first MR ([!62302](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62302)) was closed under F-Droid's 6-month rule. Resubmit from 2027-05-20 (#120); keep the recipe at the latest release until then.
+
 1. Fork fdroiddata on GitLab and copy `in.swsn.neel.yml` to `metadata/in.swsn.neel.yml`.
 2. Open a merge request with the "App inclusion" template.
 
